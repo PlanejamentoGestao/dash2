@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>People Analytics – DICOM</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #e8f0f7; font-family: 'Inter', Arial, sans-serif; color: #1a2e4a; }
+
+    .wrapper {
+      max-width: 680px;
+      margin: 32px auto;
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,60,120,0.13);
+    }
+
+    .header { position: relative; width: 100%; overflow: hidden; line-height: 0; }
+
+    .email-body { padding: 36px 36px 28px; }
+
+    .greeting { font-size: 16px; color: #1a2e4a; margin-bottom: 18px; line-height: 1.6; }
+    .greeting strong { color: #0b3c78; }
+
+    .intro-text { font-size: 15px; color: #3a4d63; line-height: 1.8; margin-bottom: 28px; }
+
+    .section-title {
+      font-size: 12px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 1.4px; color: #1565c0;
+      border-left: 4px solid #1565c0; padding-left: 10px;
+      margin-bottom: 14px; margin-top: 28px;
+    }
+
+    .pages-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 28px; }
+
+    .page-card { background: #f0f6ff; border: 1px solid #d0e4f7; border-radius: 8px; padding: 12px 14px; }
+    .page-card .page-name { font-size: 14px; font-weight: 700; color: #0b3c78; margin-bottom: 5px; }
+    .page-card .page-desc { font-size: 13px; color: #4a6080; line-height: 1.55; }
+
+    .access-box {
+      background: linear-gradient(135deg, #0b3c78, #1565c0);
+      border-radius: 10px; padding: 20px 22px; color: #fff; margin-bottom: 28px;
+    }
+    .access-box .access-title {
+      font-size: 13px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 1px; color: #90caf9; margin-bottom: 10px;
+    }
+    .access-box ul { list-style: none; padding: 0; }
+    .access-box ul li {
+      font-size: 14px; color: rgba(255,255,255,0.9);
+      padding: 5px 0 5px 18px; position: relative; line-height: 1.6;
+    }
+    .access-box ul li::before {
+      content: '✦'; position: absolute; left: 0;
+      font-size: 8px; color: #64b5f6; top: 8px;
+    }
+
+    .cta-wrap { text-align: center; margin: 28px 0; }
+    .cta-btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #1565c0, #1e88e5);
+      color: #fff; text-decoration: none; font-size: 14px; font-weight: 700;
+      padding: 14px 36px; border-radius: 50px; letter-spacing: 0.5px;
+      box-shadow: 0 4px 14px rgba(21,101,192,0.35);
+    }
+
+    .closing-text { font-size: 15px; color: #3a4d63; line-height: 1.75; margin-bottom: 24px; }
+
+    hr.divider { border: none; border-top: 1px solid #e0ecf8; margin: 24px 0; }
+
+    .footer {
+      background: #0b3c78; padding: 16px 36px; text-align: center;
+    }
+    .footer .footer-line {
+      font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.85);
+      letter-spacing: 1.2px; text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- HEADER SVG -->
+  <div class="header">
+    <svg width="100%" viewBox="0 0 680 220" xmlns="http://www.w3.org/2000/svg" style="display:block;">
+      <defs>
+        <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#5ab4e8"/>
+          <stop offset="50%" stop-color="#3a8fd4"/>
+          <stop offset="100%" stop-color="#1a5faa"/>
+        </linearGradient>
+        <linearGradient id="card" x1="0%" y1="0%" x2="10%" y2="100%">
+          <stop offset="0%" stop-color="#c8e8f8" stop-opacity="0.75"/>
+          <stop offset="100%" stop-color="#8ac4e8" stop-opacity="0.5"/>
+        </linearGradient>
+        <linearGradient id="p5" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#1e5ca8"/>
+          <stop offset="100%" stop-color="#0e3470"/>
+        </linearGradient>
+        <linearGradient id="p6" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#2a68b0"/>
+          <stop offset="100%" stop-color="#163e7a"/>
+        </linearGradient>
+      </defs>
+
+      <!-- background -->
+      <rect width="680" height="220" fill="url(#bg)"/>
+      <ellipse cx="100" cy="110" rx="260" ry="180" fill="#74bce6" fill-opacity="0.18"/>
+
+      <!-- TOP BAR -->
+      <rect x="0" y="0" width="680" height="28" fill="rgba(0,0,0,0.18)"/>
+      <text x="24" y="18" font-family="Inter,Arial,sans-serif" font-size="9" fill="rgba(255,255,255,0.75)" letter-spacing="1">PLANEJAMENTO E GESTÃO  |  INTELIGÊNCIA DE MERCADO</text>
+
+      <!-- ID CARD — repositioned below top bar, right side -->
+      <g transform="translate(460,36)">
+        <rect width="148" height="118" rx="12" fill="url(#card)" stroke="rgba(255,255,255,0.55)" stroke-width="1.5"/>
+        <circle cx="36" cy="34" r="16" fill="rgba(255,255,255,0.7)"/>
+        <path d="M16,66 Q16,52 36,52 Q56,52 56,66" fill="rgba(255,255,255,0.55)"/>
+        <rect x="64" y="24" width="68" height="6" rx="3" fill="rgba(255,255,255,0.85)"/>
+        <rect x="64" y="35" width="54" height="5" rx="2.5" fill="rgba(255,255,255,0.65)"/>
+        <rect x="64" y="45" width="60" height="4" rx="2" fill="rgba(255,255,255,0.5)"/>
+        <rect x="16" y="76" width="116" height="5" rx="2.5" fill="rgba(255,255,255,0.7)"/>
+        <rect x="16" y="87" width="100" height="4" rx="2" fill="rgba(255,255,255,0.55)"/>
+        <rect x="16" y="97" width="80" height="4" rx="2" fill="rgba(255,255,255,0.4)"/>
+        <rect x="16" y="107" width="60" height="4" rx="2" fill="rgba(255,255,255,0.3)"/>
+      </g>
+
+      <!-- 3 FRONT FIGURES — evenly spaced, closer together -->
+      <!-- figure 1 (left) -->
+      <g>
+        <circle cx="450" cy="136" r="23" fill="url(#p6)"/>
+        <path d="M420,220 Q420,160 450,160 Q480,160 480,220" fill="url(#p6)"/>
+      </g>
+      <!-- figure 2 (center, suit) -->
+      <g>
+        <circle cx="520" cy="126" r="26" fill="url(#p5)"/>
+        <path d="M484,220 Q484,152 520,152 Q556,152 556,220" fill="url(#p5)"/>
+
+      </g>
+      <!-- figure 3 (right) -->
+      <g>
+        <circle cx="590" cy="136" r="23" fill="url(#p6)"/>
+        <path d="M560,220 Q560,160 590,160 Q620,160 620,220" fill="url(#p6)"/>
+      </g>
+
+      <!-- TEXT LEFT -->
+      <text x="30" y="82" font-family="Inter,Arial,sans-serif" font-size="10" fill="rgba(255,255,255,0.68)" letter-spacing="3">DASHBOARD</text>
+      <text x="28" y="130" font-family="Inter,Arial,sans-serif" font-size="46" font-weight="800" fill="#fff" letter-spacing="-1">People</text>
+      <text x="28" y="178" font-family="Inter,Arial,sans-serif" font-size="46" font-weight="800" fill="#cce8ff" letter-spacing="-1">Analytics</text>
+    </svg>
+  </div>
+
+  <!-- EMAIL BODY -->
+  <div class="email-body">
+
+    <p class="greeting">Prezados(as),</p>
+
+    <p class="intro-text">
+      É com grande satisfação que comunicamos o lançamento do <strong>Dashboard People Analytics</strong>,       uma iniciativa da área de <strong>Planejamento e Gestão</strong>, em conjunto com <strong>Inteligência de Mercado</strong>, desenvolvida para apoiar a gestão com informações mais integradas e acessíveis sobre os colaboradores da DICOM.<br/><br/>
+      Este dashboard consolida dados como: avaliações de desempenho, ausências, diversidade, contratações, desligamentos, entre outros.
+    </p>
+
+    <!-- PAGES -->
+    <div class="section-title">Páginas disponíveis no Dashboard</div>
+
+    <div class="pages-grid">
+      <div class="page-card">
+        <div class="page-name">🏠 Home</div>
+        <div class="page-desc">Página inicial com visão consolidada de todas as informações disponíveis.</div>
+      </div>
+      <div class="page-card">
+        <div class="page-name">📊 Visão Geral</div>
+        <div class="page-desc">Principais dados estruturais da equipe, permitindo uma análise macro.</div>
+      </div>
+      <div class="page-card">
+        <div class="page-name">👥 Diversidade</div>
+        <div class="page-desc">Indicadores relacionados à composição e diversidade da equipe.</div>
+      </div>
+      <div class="page-card">
+        <div class="page-name">📋 Contratação</div>
+        <div class="page-desc">Histórico de contratações, status das vagas em aberto e quantidade de vagas por superintendência.</div>
+      </div>
+      <div class="page-card">
+        <div class="page-name">📅 Ausência</div>
+        <div class="page-desc">Dados relacionados a ausências presenciais por período, área e tipo.</div>
+      </div>
+      <div class="page-card">
+        <div class="page-name">🚪 Desligamento</div>
+        <div class="page-desc">Histórico de desligamentos, motivos e área.</div>
+      </div>
+      <div class="page-card" style="grid-column: span 2;">
+        <div class="page-name">👤 Colaborador</div>
+        <div class="page-desc">Visualização individual de cada colaborador: tempo de casa, avaliação de desempenho, escolaridade e mais.<br/><br/><strong>Importante:</strong> Cada gestor acessará somente os dados dos colaboradores da sua própria equipe.</div>
+      </div>
+    </div>
+
+    <!-- GOVERNANCE -->
+    <div class="access-box">
+      <div class="access-title">🔒 Confidencialidade e Restrição de Visualização</div>
+      <ul>
+        <li>O acesso ao dashboard é <strong>restrito ao Diretor, Gerentes e Superintendentes</strong>.</li>
+        <li>As informações disponibilizadas são de caráter confidencial e devem ser utilizadas exclusivamente para fins de gestão.</li>
+      </ul>
+    </div>
+
+    <hr class="divider"/>
+
+    <!-- CTA -->
+    <div class="cta-wrap">
+      <a href="#" class="cta-btn">Acesse o Dashboard</a>
+    </div>
+
+    <p class="closing-text">
+      Caso haja dúvidas sobre o acesso ou a utilização do dashboard, fale com a área de Processos.
+    </p>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-line">
+      Processos &nbsp;|&nbsp; Planejamento e Gestão &nbsp;|&nbsp; DICOM &nbsp;|&nbsp; Maio.2026
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
